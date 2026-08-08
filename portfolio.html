@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yug Solanki — Trade Operations & Static Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-base:#0A0B10;
+    --bg-surface:#14161F;
+    --bg-surface-2:#1C1F2B;
+    --accent:#D4FF3F;
+    --accent-2:#5B7FFF;
+    --text-primary:#F5F6FA;
+    --text-secondary:#9A9DAE;
+    --text-muted:#6A6D80;
+    --border:#2A2D3A;
+    --max-w:1200px;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior:smooth; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
+  }
+
+  body{
+    background:var(--bg-base);
+    color:var(--text-primary);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  ::selection{ background:var(--accent); color:#0A0B10; }
+
+  :focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  .wrap{ max-width:var(--max-w); margin:0 auto; padding:0 24px; }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(10,11,16,0.75);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease, background .3s ease;
+  }
+  header.scrolled{ border-bottom-color:var(--border); }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    height:80px;
+  }
+  .logo{
+    font-weight:800; font-size:15px; letter-spacing:2px;
+  }
+  .logo .dot{ color:var(--accent); }
+  .nav-links{ display:flex; gap:36px; }
+  .nav-links a{
+    font-size:14px; font-weight:500; color:var(--text-secondary);
+    position:relative; padding:4px 0; transition:color .2s ease;
+  }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:0; height:1px; width:0;
+    background:var(--accent); transition:width .25s ease;
+  }
+  .nav-links a:hover, .nav-links a.active{ color:var(--text-primary); }
+  .nav-links a:hover::after, .nav-links a.active::after{ width:100%; }
+
+  .nav-toggle{
+    display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:8px;
+  }
+  .nav-toggle span{ width:22px; height:2px; background:var(--text-primary); border-radius:2px; transition:.3s; }
+  .nav-toggle.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .nav-toggle.open span:nth-child(2){ opacity:0; }
+  .nav-toggle.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu{
+    display:none;
+    position:fixed; top:80px; left:0; right:0; bottom:0; z-index:99;
+    background:var(--bg-base);
+    padding:32px 24px;
+    flex-direction:column; gap:8px;
+  }
+  .mobile-menu.open{ display:flex; }
+  .mobile-menu a{
+    font-size:22px; font-weight:600; padding:14px 0; border-bottom:1px solid var(--border); color:var(--text-primary);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    padding:160px 24px 100px;
+    position:relative;
+  }
+  .hero-bg{
+    position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none;
+  }
+  .hero-glow{
+    position:absolute; width:700px; height:700px; border-radius:50%;
+    background:radial-gradient(circle, rgba(212,255,63,0.10) 0%, rgba(212,255,63,0) 70%);
+    top:-200px; left:50%; transform:translateX(-50%);
+  }
+  .hero-content{ position:relative; z-index:1; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:8px 16px; border:1px solid var(--border); border-radius:100px;
+    font-size:11px; font-weight:600; letter-spacing:2.5px; color:var(--accent);
+    margin-bottom:28px;
+    opacity:0; transform:translateY(10px);
+    animation:fadeUp .7s ease .1s forwards;
+  }
+  .eyebrow .pulse{
+    width:6px; height:6px; border-radius:50%; background:var(--accent);
+    box-shadow:0 0 0 0 rgba(212,255,63,0.6);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%{ box-shadow:0 0 0 0 rgba(212,255,63,0.5); }
+    70%{ box-shadow:0 0 0 8px rgba(212,255,63,0); }
+    100%{ box-shadow:0 0 0 0 rgba(212,255,63,0); }
+  }
+  h1.hero-title{
+    font-size:clamp(48px, 8vw, 96px);
+    font-weight:800; line-height:1; letter-spacing:-2px;
+    margin-bottom:28px;
+    opacity:0; transform:translateY(16px);
+    animation:fadeUp .8s ease .2s forwards;
+  }
+  .hero-sub{
+    font-size:clamp(18px, 2.4vw, 24px); font-weight:600; color:var(--text-secondary);
+    max-width:720px; margin:0 auto 20px;
+    opacity:0; transform:translateY(16px);
+    animation:fadeUp .8s ease .35s forwards;
+  }
+  .hero-desc{
+    font-size:16px; color:var(--text-muted); max-width:600px; margin:0 auto 40px; line-height:1.6;
+    opacity:0; transform:translateY(16px);
+    animation:fadeUp .8s ease .5s forwards;
+  }
+  .hero-cta{
+    display:flex; gap:16px; justify-content:center; flex-wrap:wrap;
+    opacity:0; transform:translateY(16px);
+    animation:fadeUp .8s ease .65s forwards;
+  }
+  @keyframes fadeUp{ to{ opacity:1; transform:translateY(0); } }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:16px 30px; border-radius:8px; font-size:15px; font-weight:600;
+    cursor:pointer; border:1px solid transparent; transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn-primary{ background:var(--accent); color:#0A0B10; }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 30px rgba(212,255,63,0.25); }
+  .btn-secondary{ background:transparent; color:var(--text-primary); border-color:var(--border); }
+  .btn-secondary:hover{ transform:translateY(-2px); border-color:var(--text-secondary); }
+
+  .scroll-cue{
+    position:absolute; bottom:36px; left:50%; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    color:var(--text-muted); font-size:11px; letter-spacing:2px;
+    opacity:0; animation:fadeUp .8s ease .9s forwards;
+  }
+  .scroll-cue .line{ width:1px; height:28px; background:linear-gradient(var(--text-muted), transparent); animation:scrollLine 1.8s ease infinite; }
+  @keyframes scrollLine{ 0%{ opacity:1; } 100%{ opacity:0; transform:scaleY(0.4) translateY(6px); } }
+
+  /* ---------- Sections generic ---------- */
+  section{ padding:120px 24px; position:relative; }
+  .section-alt{ background:var(--bg-surface); }
+  .section-head{ text-align:center; margin-bottom:56px; }
+  .section-label{
+    font-size:12px; font-weight:600; letter-spacing:4px; color:var(--accent);
+    margin-bottom:12px; display:block;
+  }
+  .section-title{ font-size:clamp(30px, 4vw, 40px); font-weight:800; }
+
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+
+  /* ---------- About ---------- */
+  .about-text{
+    font-size:clamp(20px, 2.6vw, 32px); font-weight:600; line-height:1.4; text-align:center;
+    max-width:900px; margin:0 auto 64px;
+  }
+  .stats{
+    display:flex; justify-content:center; gap:64px; flex-wrap:wrap;
+  }
+  .stat{ text-align:center; }
+  .stat-num{ font-size:30px; font-weight:800; margin-bottom:4px; }
+  .stat-label{ font-size:13px; color:var(--text-muted); }
+
+  /* ---------- Experience ---------- */
+  .role-card{
+    max-width:1040px; margin:0 auto;
+    background:var(--bg-surface-2); border:1px solid var(--border); border-radius:16px;
+    padding:48px; display:flex; gap:48px; flex-wrap:wrap;
+  }
+  .role-left{ flex:0 0 280px; }
+  .role-title{ font-size:22px; font-weight:700; margin-bottom:8px; }
+  .role-company{ font-size:15px; font-weight:600; color:var(--accent); margin-bottom:6px; }
+  .role-sub{ font-size:13px; color:var(--text-muted); }
+  .role-right{ flex:1; min-width:280px; display:flex; flex-direction:column; gap:16px; }
+  .role-bullet{ display:flex; gap:12px; align-items:flex-start; font-size:15px; color:var(--text-secondary); line-height:1.6; }
+  .role-bullet .dot{ flex:none; width:6px; height:6px; border-radius:50%; background:var(--accent); margin-top:8px; }
+
+  /* ---------- Skills ---------- */
+  .skill-group{ display:flex; gap:24px; flex-wrap:wrap; max-width:1120px; margin:0 auto 20px; align-items:flex-start; }
+  .skill-group-title{ flex:0 0 240px; font-size:18px; font-weight:700; color:var(--accent-2); }
+  .skill-chips{ flex:1; display:flex; gap:10px; flex-wrap:wrap; min-width:280px; }
+  .chip{
+    padding:10px 16px; border-radius:8px; font-size:14px; font-weight:600;
+    background:var(--bg-surface-2); border:1px solid var(--border); color:var(--text-secondary);
+    transition:border-color .2s ease, color .2s ease, transform .2s ease;
+  }
+  .chip:hover{ border-color:var(--accent-2); color:var(--text-primary); transform:translateY(-2px); }
+
+  /* ---------- Projects ---------- */
+  .projects-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; max-width:1200px; margin:0 auto;
+  }
+  .project-card{
+    background:var(--bg-surface-2); border:1px solid var(--border); border-radius:16px;
+    padding:32px; display:flex; flex-direction:column; gap:14px;
+    transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .project-card:hover{
+    transform:translateY(-6px); border-color:var(--accent);
+    box-shadow:0 20px 40px rgba(0,0,0,0.35);
+  }
+  .project-dot{ width:10px; height:10px; border-radius:50%; background:var(--accent); }
+  .project-title{ font-size:20px; font-weight:700; }
+  .project-stack{ font-size:13px; font-weight:600; color:var(--accent-2); font-family:'JetBrains Mono', monospace; }
+  .project-desc{ font-size:14px; color:var(--text-secondary); line-height:1.6; }
+
+  /* ---------- Contact ---------- */
+  .contact{ text-align:center; }
+  .contact-title{ font-size:clamp(34px, 5vw, 48px); font-weight:800; margin-bottom:20px; }
+  .contact-sub{ font-size:17px; color:var(--text-secondary); margin-bottom:36px; }
+  .contact-email{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:18px 32px; border-radius:8px; background:var(--accent); color:#0A0B10;
+    font-weight:600; font-size:16px; font-family:'JetBrains Mono', monospace;
+    transition:transform .2s ease, box-shadow .2s ease;
+    position:relative;
+  }
+  .contact-email:hover{ transform:translateY(-2px); box-shadow:0 10px 30px rgba(212,255,63,0.25); }
+  .copied-toast{
+    position:absolute; top:-38px; left:50%; transform:translateX(-50%);
+    background:var(--bg-surface-2); border:1px solid var(--border); color:var(--text-primary);
+    font-family:'Inter',sans-serif; font-size:12px; font-weight:500; padding:6px 12px; border-radius:6px;
+    opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease;
+    white-space:nowrap;
+  }
+  .copied-toast.show{ opacity:1; transform:translateX(-50%) translateY(-4px); }
+
+  /* ---------- Footer ---------- */
+  footer{
+    border-top:1px solid var(--border); padding:32px 24px;
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;
+  }
+  .footer-copy{ font-size:13px; color:var(--text-muted); }
+  .footer-links{ display:flex; gap:24px; }
+  .footer-links a{ font-size:13px; font-weight:500; color:var(--text-secondary); transition:color .2s ease; }
+  .footer-links a:hover{ color:var(--accent); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .nav-links{ display:none; }
+    .nav-toggle{ display:flex; }
+    .projects-grid{ grid-template-columns:1fr; }
+    .role-card{ padding:32px; }
+    .skill-group-title{ flex:0 0 100%; }
+    .stats{ gap:36px; }
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <nav class="wrap">
+    <a class="logo" href="#top">YUG<span class="dot">.</span>SOLANKI</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">About</a>
+  <a href="#experience">Experience</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<section class="hero" id="top">
+  <div class="hero-bg"><div class="hero-glow"></div></div>
+  <div class="hero-content">
+    <span class="eyebrow"><span class="pulse"></span>TRADE OPERATIONS · STATIC DATA · FEE ANALYTICS</span>
+    <h1 class="hero-title">Yug Solanki</h1>
+    <p class="hero-sub">Analyst turning messy trade &amp; fee data into clean, reconciled results.</p>
+    <p class="hero-desc">I work across the equity trade lifecycle at SmartStream — static data setup, exchange fee ops, reconciliation, and Python/SQL automation that saves teams hours every week.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>SCROLL</span><span class="line"></span></div>
+</section>
+
+<section id="about" class="section-alt reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-label">ABOUT</span>
+    </div>
+    <p class="about-text">Early-career analyst on a static data setup team supporting BNPP's US cash equities business at SmartStream Technologies — handling end-to-end trade processing, from static data loads through daily exception clearing to billing accuracy across the trade lifecycle.</p>
+    <div class="stats">
+      <div class="stat"><div class="stat-num">SQL</div><div class="stat-label">PostgreSQL &amp; Oracle</div></div>
+      <div class="stat"><div class="stat-num">Python</div><div class="stat-label">Automation &amp; scripting</div></div>
+      <div class="stat"><div class="stat-num">T+1</div><div class="stat-label">Settlement lifecycle</div></div>
+      <div class="stat"><div class="stat-num">Fee Ops</div><div class="stat-label">Exchange &amp; billing</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-label">EXPERIENCE</span>
+      <h2 class="section-title">Where I've worked</h2>
+    </div>
+    <div class="role-card">
+      <div class="role-left">
+        <div class="role-title">Analyst, Static Data &amp; Exchange Fee Ops</div>
+        <div class="role-company">SmartStream Technologies</div>
+        <div class="role-sub">Supporting BNPP US Cash Equities</div>
+      </div>
+      <div class="role-right">
+        <div class="role-bullet"><span class="dot"></span>Own end-to-end static data setup and loading for investment bank clients across the equity trade lifecycle.</div>
+        <div class="role-bullet"><span class="dot"></span>Clear daily validation and calculation exceptions, keeping billing and fee data accurate at scale.</div>
+        <div class="role-bullet"><span class="dot"></span>Build Python/SQL automation (control dashboards, SLA reporting, ISIN enrichment) that saves the team hours weekly.</div>
+        <div class="role-bullet"><span class="dot"></span>Research exchange fee schedules (NYSE, Nasdaq, CAT) and document rate discrepancies for the team.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="section-alt reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-label">SKILLS</span>
+      <h2 class="section-title">Toolkit</h2>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Data &amp; Automation</div>
+      <div class="skill-chips">
+        <span class="chip">SQL (PostgreSQL, Oracle)</span>
+        <span class="chip">Python (openpyxl automation)</span>
+        <span class="chip">Excel</span>
+        <span class="chip">Jira</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Trade Lifecycle</div>
+      <div class="skill-chips">
+        <span class="chip">Static Data Setup</span>
+        <span class="chip">Trade Reconciliation</span>
+        <span class="chip">T+1 Settlement, DVP, DTC</span>
+        <span class="chip">SSI Management</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Exchange Fee Ops</div>
+      <div class="skill-chips">
+        <span class="chip">NYSE / Nasdaq Fee Codes</span>
+        <span class="chip">CAT Fee Analysis</span>
+        <span class="chip">Billing Accuracy Review</span>
+        <span class="chip">Fee Schedule Research</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-label">PROJECTS</span>
+      <h2 class="section-title">Automation that ships</h2>
+    </div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <span class="project-dot"></span>
+        <div class="project-title">Control Dashboard Automation</div>
+        <div class="project-stack">Python · openpyxl</div>
+        <p class="project-desc">Processes multi-section daily control dashboards end-to-end, with fixes for date-swap bugs that were silently corrupting output filenames.</p>
+      </div>
+      <div class="project-card">
+        <span class="project-dot"></span>
+        <div class="project-title">ISIN Enricher</div>
+        <div class="project-stack">Python · OpenFIGI · SEC EDGAR</div>
+        <p class="project-desc">Maps ISINs to ticker, name, and primary exchange, resolving corporate proxy SSL and rate-limit issues along the way.</p>
+      </div>
+      <div class="project-card">
+        <span class="project-dot"></span>
+        <div class="project-title">SLA Dashboard</div>
+        <div class="project-stack">Python · openpyxl</div>
+        <p class="project-desc">Updates SLA date blocks in place with extract-specific column mapping for Calc exception, EGT, and TC files.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section-alt contact reveal">
+  <div class="wrap">
+    <h2 class="contact-title">Let's talk trade ops</h2>
+    <p class="contact-sub">Open to conversations about trade operations, reconciliation, and analyst roles.</p>
+    <div style="position:relative; display:inline-block;">
+      <span class="copied-toast" id="copiedToast">Copied to clipboard</span>
+      <button class="contact-email" id="emailBtn">solankiiyugg@gmail.com</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; width:100%;">
+    <span class="footer-copy">© 2026 Yug Solanki</span>
+    <div class="footer-links">
+      <a href="#" onclick="return false;">LinkedIn</a>
+      <a href="#" onclick="return false;">GitHub</a>
+      <a href="mailto:solankiiyugg@gmail.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Header scroll state
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Mobile menu toggle
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  navToggle.addEventListener('click', () => {
+    const open = navToggle.classList.toggle('open');
+    mobileMenu.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      navToggle.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Scroll-reveal sections
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const navIo = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const id = entry.target.getAttribute('id');
+      const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+      if (!link) return;
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+  sections.forEach(s => navIo.observe(s));
+
+  // Copy email to clipboard
+  const emailBtn = document.getElementById('emailBtn');
+  const toast = document.getElementById('copiedToast');
+  emailBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('solankiiyugg@gmail.com');
+    } catch (e) {
+      /* clipboard may be unavailable; ignore silently */
+    }
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 1800);
+  });
+</script>
+
+</body>
+</html>
